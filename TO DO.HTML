@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>To Do Dark</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #000000, #1a1a1a, #2c2c2c);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      width: 400px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 35px;
+      letter-spacing: 2px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid white;
+      background: transparent;
+      color: white;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: #ccc;
+    }
+
+    input:focus {
+      border-color: #ffffff;
+      box-shadow: 0 0 5px white;
+    }
+
+    button {
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: 1px solid white;
+      background: white;
+      color: black;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: black;
+      color: white;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: 1px solid white;
+      color: white;
+      padding: 5px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .delete-btn:hover {
+      background: white;
+      color: black;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>TO DO</h1>
+
+    <div class="input-group">
+      <input type="text" id="tareaInput" placeholder="Escribe una tarea...">
+      <button onclick="agregarTarea()">Agregar</button>
+    </div>
+
+    <ul id="listaTareas"></ul>
+  </div>
+
+  <script>
+    function agregarTarea() {
+      const input = document.getElementById("tareaInput");
+      const texto = input.value.trim();
+
+      if (texto === "") return;
+
+      const li = document.createElement("li");
+      li.innerHTML = `
+        ${texto}
+        <button class="delete-btn" onclick="eliminarTarea(this)">X</button>
+      `;
+
+      document.getElementById("listaTareas").appendChild(li);
+      input.value = "";
+    }
+
+    function eliminarTarea(boton) {
+      boton.parentElement.remove();
+    }
+  </script>
+
+</body>
+</html>
